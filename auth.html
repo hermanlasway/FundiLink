@@ -49,7 +49,7 @@ const firebaseConfig = {
   appId: "WEKA_APP_ID_HAPA"
 };
 
-const $ = (id) => document.getElementById(id);
+let firebaseApp;\nfunction getFirebaseApp(){ if(!firebaseApp) firebaseApp=initializeApp(firebaseConfig); return firebaseApp; }\nconst $ = (id) => document.getElementById(id);
 const form = $("authForm");
 const registerFields = $("registerFields");
 const serviceField = $("serviceField");
@@ -70,14 +70,14 @@ function setMode(next){
 $("loginTab").addEventListener("click",()=>setMode("login"));
 $("registerTab").addEventListener("click",()=>setMode("register"));
 $("role").addEventListener("change",()=>{const isFundi=$("role").value==="fundi";serviceField.classList.toggle("hidden",!isFundi);$("service").required=isFundi;});
-$("forgot").addEventListener("click",async(e)=>{e.preventDefault();const email=$("email").value.trim();if(!email)return showMessage("Andika barua pepe yako kwanza.");try{const auth=getAuth(initializeApp(firebaseConfig));await sendPasswordResetEmail(auth,email);showMessage("Tumetuma kiungo cha kubadilisha nenosiri kwenye barua pepe yako.","ok");}catch(err){showMessage(friendlyError(err));}});
+$("forgot").addEventListener("click",async(e)=>{e.preventDefault();const email=$("email").value.trim();if(!email)return showMessage("Andika barua pepe yako kwanza.");try{const auth=getAuth(getFirebaseApp());await sendPasswordResetEmail(auth,email);showMessage("Tumetuma kiungo cha kubadilisha nenosiri kwenye barua pepe yako.","ok");}catch(err){showMessage(friendlyError(err));}});
 function friendlyError(err){const codes={"auth/invalid-email":"Barua pepe si sahihi.","auth/user-not-found":"Akaunti hii haijapatikana.","auth/wrong-password":"Nenosiri si sahihi.","auth/invalid-credential":"Barua pepe au nenosiri si sahihi.","auth/email-already-in-use":"Barua pepe hii tayari imesajiliwa.","auth/weak-password":"Tumia nenosiri lenye angalau herufi 6.","auth/network-request-failed":"Tatizo la intaneti. Jaribu tena."};return codes[err.code]||"Imeshindikana: "+(err.message||"Jaribu tena.");}
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();$("message").className="message";
  if(firebaseConfig.apiKey==="WEKA_API_KEY_HAPA")return showMessage("Firebase bado haijaunganishwa. Fuata maelekezo kwenye FIREBASE_SETUP.md kisha weka Web App config.");
  const btn=$("submit");btn.disabled=true;
  try{
-  const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const email=$("email").value.trim();const password=$("password").value;
+  const app=getFirebaseApp();const auth=getAuth(app);const db=getFirestore(app);const email=$("email").value.trim();const password=$("password").value;
   if(mode==="register"){
    const credential=await createUserWithEmailAndPassword(auth,email,password);
    const profile={uid:credential.user.uid,name:$("name").value.trim(),phone:$("phone").value.trim(),region:$("region").value,role:$("role").value,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
