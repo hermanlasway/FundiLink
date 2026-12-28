@@ -50,7 +50,8 @@ const firebaseConfig = {
 };
 
 let firebaseApp;
-function getFirebaseApp(){ if(!firebaseApp) firebaseApp=initializeApp(firebaseConfig); return firebaseApp; }\nconst $ = (id) => document.getElementById(id);
+function getFirebaseApp(){ if(!firebaseApp) firebaseApp=initializeApp(firebaseConfig); return firebaseApp; }
+const $ = (id) => document.getElementById(id);
 const form = $("authForm");
 const registerFields = $("registerFields");
 const serviceField = $("serviceField");
