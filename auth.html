@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061d48">
+<title>Ingia au Jisajili — FundiLink</title>
+<style>
+:root{--navy:#061d48;--blue:#0867e8;--yellow:#ffd51c;--ink:#10264d;--muted:#687891;--line:#dce7f3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#eaf4ff,#f8fbff);font-family:Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:20px}
+.wrap{width:min(100%,520px)}.brand{display:block;text-align:center;text-decoration:none;color:var(--navy);font-size:30px;font-weight:900;margin-bottom:18px}.brand b{color:var(--blue)}.brand small{display:block;font-size:12px;letter-spacing:.2px;margin-top:4px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 18px 50px #082c6715}.back{color:var(--blue);text-decoration:none;font-weight:700;font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#edf4fc;padding:5px;border-radius:12px;margin:20px 0}.tabs button{border:0;padding:12px;border-radius:9px;font-weight:800;background:transparent;color:var(--muted)}.tabs button.active{background:white;color:var(--navy);box-shadow:0 2px 8px #001a4012}
+h1{font-size:26px;margin:0 0 7px}.intro{color:var(--muted);line-height:1.5;margin:0 0 20px;font-size:14px}
+label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px}input,select{width:100%;padding:13px 14px;border:1px solid #cfdaea;border-radius:10px;font-size:15px;outline:none;background:white}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0867e81a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.primary{width:100%;border:0;background:var(--blue);color:white;border-radius:11px;padding:14px;font-size:15px;font-weight:900;margin-top:19px;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}.message{padding:11px;border-radius:9px;margin-top:14px;font-size:13px;line-height:1.5;display:none}.message.error{display:block;background:#fff0f0;color:#a11}.message.ok{display:block;background:#eaf9f0;color:#14633a}.forgot{display:block;text-align:right;color:var(--blue);font-size:13px;text-decoration:none;margin-top:10px}
+@media(max-width:480px){.panel{padding:21px}.grid{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body><main class="wrap">
+<a class="brand" href="index.html">⚙ Fundi<b>Link</b><small>Fundi Sahihi. Kazi Bora. Kwa Urahisi.</small></a>
+<section class="panel"><a class="back" href="index.html">← Rudi mwanzo</a>
+<div class="tabs"><button id="loginTab" class="active" type="button">Ingia</button><button id="registerTab" type="button">Jisajili</button></div>
+<h1 id="heading">Karibu tena!</h1><p class="intro" id="intro">Ingia kwenye akaunti yako ya FundiLink.</p>
+<form id="authForm">
+<div id="registerFields" class="hidden">
+<label for="name">Jina kamili</label><input id="name" autocomplete="name" placeholder="Mfano: Amani Juma">
+<div class="grid"><div><label for="phone">Namba ya simu</label><input id="phone" type="tel" autocomplete="tel" placeholder="07XXXXXXXX"></div><div><label for="region">Mkoa</label><select id="region"><option value="">Chagua mkoa</option><option>Dar es Salaam</option><option>Dodoma</option><option>Arusha</option><option>Mwanza</option><option>Mbeya</option><option>Morogoro</option><option>Tanga</option><option>Pwani</option><option>Iringa</option><option>Kilimanjaro</option><option>Shinyanga</option><option>Tabora</option><option>Singida</option><option>Kigoma</option><option>Ruvuma</option><option>Mtwara</option><option>Lindi</option><option>Geita</option><option>Simiyu</option><option>Njombe</option><option>Katavi</option><option>Rukwa</option><option>Songwe</option><option>Kagera</option><option>Manyara</option></select></div></div>
+<label for="role">Unajiunga kama nani?</label><select id="role"><option value="customer">Mteja — natafuta fundi</option><option value="fundi">Fundi — natangaza huduma</option></select>
+<div id="serviceField" class="hidden"><label for="service">Huduma unayotoa</label><select id="service"><option value="">Chagua huduma</option><option>Ujenzi na Urekebishaji</option><option>Umeme na Elektroniki</option><option>Mabomba na Majitaka</option><option>Uchoraji na Mapambo</option><option>Matengenezo ya Nyumbani</option><option>Teknolojia na IT</option><option>Samani na Design</option><option>Magari na Engine</option><option>Nyingine</option></select></div>
+</div>
+<label for="email">Barua pepe</label><input id="email" type="email" autocomplete="email" required placeholder="jina@example.com">
+<label for="password">Nenosiri</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Angalau herufi 6">
+<a id="forgot" class="forgot" href="#">Umesahau nenosiri?</a>
+<button id="submit" class="primary" type="submit">Ingia kwenye akaunti</button>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+</form><p class="hint">Taarifa zako zitatumika kuendesha akaunti yako ya FundiLink. Usitumie nenosiri unalotumia kwenye akaunti nyingine.</p>
+</section></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+// HATUA INAYOHITAJIKA: badilisha thamani hizi kwa Firebase Web App config yako.
+const firebaseConfig = {
+  apiKey: "WEKA_API_KEY_HAPA",
+  authDomain: "WEKA_PROJECT_ID_HAPA.firebaseapp.com",
+  projectId: "WEKA_PROJECT_ID_HAPA",
+  storageBucket: "WEKA_PROJECT_ID_HAPA.firebasestorage.app",
+  messagingSenderId: "WEKA_SENDER_ID_HAPA",
+  appId: "WEKA_APP_ID_HAPA"
+};
+
+const $ = (id) => document.getElementById(id);
+const form = $("authForm");
+const registerFields = $("registerFields");
+const serviceField = $("serviceField");
+let mode = "login";
+function showMessage(text, type="error"){const el=$("message");el.textContent=text;el.className="message "+type;}
+function setMode(next){
+  mode=next;const registering=mode==="register";
+  $("loginTab").classList.toggle("active",!registering);$("registerTab").classList.toggle("active",registering);
+  registerFields.classList.toggle("hidden",!registering);$("forgot").classList.toggle("hidden",registering);
+  $("heading").textContent=registering?"Fungua akaunti yako":"Karibu tena!";
+  $("intro").textContent=registering?"Jisajili kama mteja au fundi.":"Ingia kwenye akaunti yako ya FundiLink.";
+  $("submit").textContent=registering?"Jisajili sasa":"Ingia kwenye akaunti";
+  $("password").autocomplete=registering?"new-password":"current-password";
+  $("name").required=registering;$("phone").required=registering;$("region").required=registering;
+  $("role").required=registering;$("service").required=registering&&$("role").value==="fundi";
+  $("message").className="message";
+}
+$("loginTab").addEventListener("click",()=>setMode("login"));
+$("registerTab").addEventListener("click",()=>setMode("register"));
+$("role").addEventListener("change",()=>{const isFundi=$("role").value==="fundi";serviceField.classList.toggle("hidden",!isFundi);$("service").required=isFundi;});
+$("forgot").addEventListener("click",async(e)=>{e.preventDefault();const email=$("email").value.trim();if(!email)return showMessage("Andika barua pepe yako kwanza.");try{const auth=getAuth(initializeApp(firebaseConfig));await sendPasswordResetEmail(auth,email);showMessage("Tumetuma kiungo cha kubadilisha nenosiri kwenye barua pepe yako.","ok");}catch(err){showMessage(friendlyError(err));}});
+function friendlyError(err){const codes={"auth/invalid-email":"Barua pepe si sahihi.","auth/user-not-found":"Akaunti hii haijapatikana.","auth/wrong-password":"Nenosiri si sahihi.","auth/invalid-credential":"Barua pepe au nenosiri si sahihi.","auth/email-already-in-use":"Barua pepe hii tayari imesajiliwa.","auth/weak-password":"Tumia nenosiri lenye angalau herufi 6.","auth/network-request-failed":"Tatizo la intaneti. Jaribu tena."};return codes[err.code]||"Imeshindikana: "+(err.message||"Jaribu tena.");}
+form.addEventListener("submit",async(e)=>{
+ e.preventDefault();$("message").className="message";
+ if(firebaseConfig.apiKey==="WEKA_API_KEY_HAPA")return showMessage("Firebase bado haijaunganishwa. Fuata maelekezo kwenye FIREBASE_SETUP.md kisha weka Web App config.");
+ const btn=$("submit");btn.disabled=true;
+ try{
+  const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const email=$("email").value.trim();const password=$("password").value;
+  if(mode==="register"){
+   const credential=await createUserWithEmailAndPassword(auth,email,password);
+   const profile={uid:credential.user.uid,name:$("name").value.trim(),phone:$("phone").value.trim(),region:$("region").value,role:$("role").value,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+   if(profile.role==="fundi")profile.service=$("service").value;
+   await updateProfile(credential.user,{displayName:profile.name});
+   await setDoc(doc(db,"users",credential.user.uid),profile);
+   showMessage("Akaunti imefunguliwa! Tunaelekeza kwenye ukurasa wa mwanzo.","ok");
+  }else{await signInWithEmailAndPassword(auth,email,password);showMessage("Umeingia kikamilifu. Tunaelekeza...","ok");}
+  setTimeout(()=>location.href="index.html",900);
+ }catch(err){showMessage(friendlyError(err));}finally{btn.disabled=false;}
+});
+setMode("login");
+</script></body></html>
