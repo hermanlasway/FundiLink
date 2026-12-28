@@ -49,7 +49,8 @@ const firebaseConfig = {
   appId: "WEKA_APP_ID_HAPA"
 };
 
-let firebaseApp;\nfunction getFirebaseApp(){ if(!firebaseApp) firebaseApp=initializeApp(firebaseConfig); return firebaseApp; }\nconst $ = (id) => document.getElementById(id);
+let firebaseApp;
+function getFirebaseApp(){ if(!firebaseApp) firebaseApp=initializeApp(firebaseConfig); return firebaseApp; }\nconst $ = (id) => document.getElementById(id);
 const form = $("authForm");
 const registerFields = $("registerFields");
 const serviceField = $("serviceField");
