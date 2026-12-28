@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ['customer', 'fundi']
+        && request.resource.data.keys().hasAll(['uid', 'name', 'phone', 'region', 'role', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'region', 'role', 'service', 'createdAt', 'updatedAt'])
+        && (request.resource.data.role != 'fundi' || request.resource.data.service is string);
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'phone', 'region', 'service', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
