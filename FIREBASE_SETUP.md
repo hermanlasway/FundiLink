@@ -34,7 +34,7 @@ Firebase Web API key inayotumika kwenye tovuti si password ya siri ya server. Ha
 2. Nakili maudhui yote ya faili `firestore.rules` kutoka repository hii.
 3. Bandika kwenye Rules editor na bonyeza **Publish**.
 
-Rules hizi zinaweka kila mtumiaji asome na kusasisha wasifu wake mwenyewe tu; haziwapi watumiaji ruhusa ya kubadilisha role yao baada ya kujisajili.
+Rules hizi zinaweka taarifa za akaunti binafsi kwenye `users` (mmiliki pekee ndiye anayeweza kuzisoma), na kuruhusu wasifu wa mafundi kwenye `fundiProfiles` kusomwa na umma. Wasifu wa umma una jina, simu, mkoa na huduma pekee; hauna barua pepe. Mmiliki ndiye pekee anayeweza kuunda au kusasisha wasifu wake. Haziwapi watumiaji ruhusa ya kubadilisha role yao baada ya kujisajili.
 
 ## 6. Washa GitHub Pages domain
 Kwenye Firebase Console → Authentication → Settings → Authorized domains, hakikisha domain ya tovuti yako ipo:
@@ -48,6 +48,7 @@ Kwenye Firebase Console → Authentication → Settings → Authorized domains, 
 
 ## Hali ya sasa
 - `auth.html`: ukurasa wa kuingia na kujisajili umeandaliwa, ukiwa na Firebase Authentication na kuhifadhi wasifu Firestore.
-- `firestore.rules`: sheria za awali za kulinda wasifu.
+- `firestore.rules`: sheria za kulinda wasifu binafsi na kusoma wasifu wa mafundi wa umma.
+- Usajili wa fundi huandika wasifu wa binafsi kwenye `users` na nakala yenye taarifa chache kwenye `fundiProfiles` kwa batch moja.
 - Muunganisho hauwezi kufanya kazi mpaka Web App config yako iingizwe, Authentication na Firestore viwashwe, na rules zichapishwe.
 - Bado hakuna uthibitishaji wa utambulisho wa fundi; akaunti ya fundi haimaanishi fundi amethibitishwa na FundiLink.
