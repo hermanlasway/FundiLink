@@ -18,5 +18,25 @@ service cloud.firestore {
           .hasOnly(['name', 'phone', 'region', 'service', 'updatedAt']);
       allow delete: if request.auth != null && request.auth.uid == userId;
     }
+
+    // Wasifu wa mafundi unaoonekana kwa wateja; hakuna email wala taarifa za siri.
+    match /fundiProfiles/{fundiId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == fundiId
+        && request.resource.data.uid == fundiId
+        && request.resource.data.keys().hasAll(['uid', 'name', 'phone', 'region', 'service', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'region', 'service', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.phone is string
+        && request.resource.data.region is string
+        && request.resource.data.service is string;
+      allow update: if request.auth != null
+        && request.auth.uid == fundiId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'phone', 'region', 'service', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.uid == fundiId;
+    }
   }
 }
