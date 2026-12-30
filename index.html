@@ -165,7 +165,16 @@ function makeCard(provider) {
     link.href = "tel:" + String(provider.phone || "").replace(/[^+\d]/g, "");
     link.textContent = "Piga simu";
   }
-  article.append(title, detail, availability); if(bio.textContent) article.append(bio); if(business.textContent) article.append(business); article.append(note, link);
+  article.append(title, detail, availability); if(bio.textContent) article.append(bio); if(business.textContent) article.append(business);
+  if (Array.isArray(provider.portfolio) && provider.portfolio.length) {
+    const gallery = document.createElement("div");
+    gallery.style.display = "grid"; gallery.style.gridTemplateColumns = "repeat(3,minmax(0,1fr))"; gallery.style.gap = "7px"; gallery.style.margin = "10px 0";
+    provider.portfolio.slice(0,3).forEach(item => { if (item && typeof item.url === "string" && item.url.startsWith("https://")) {
+      const img = document.createElement("img"); img.src = item.url; img.alt = item.caption || "Picha ya kazi"; img.loading = "lazy"; img.style.width = "100%"; img.style.height = "82px"; img.style.objectFit = "cover"; img.style.borderRadius = "8px"; gallery.append(img);
+    }});
+    if (gallery.children.length) article.append(gallery);
+  }
+  article.append(note, link);
   return article;
 }
 function renderProviders() {
