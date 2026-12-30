@@ -2,8 +2,8 @@
 <html lang="sw">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071d46">
-<meta name="description" content="FundiLink inakuunganisha na mafundi na kampuni za ujenzi Tanzania. Pata fundi, haraka na salama.">
-<title>FundiLink — Pata Fundi, Haraka na Salama</title>
+<meta name="description" content="FundiLink inakuunganisha na mafundi na watoa huduma za ujenzi na matengenezo nchini Tanzania.">
+<title>FundiLink — Pata Fundi kwa Urahisi</title>
 <style>
 :root{--navy:#061d48;--navy2:#082c67;--blue:#0867e8;--blue2:#1685ff;--yellow:#ffd51c;--pale:#eaf5ff;--ink:#0b214b;--muted:#63738e;--line:#dce7f3;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}a{text-decoration:none;color:inherit}button,input,select{font:inherit}.wrap{width:min(1440px,94%);margin:auto}
@@ -16,6 +16,56 @@ header{height:84px;background:#fff;display:flex;align-items:center;justify-conte
 footer{background:#041a40;color:white;padding:35px 3% 0}.foot{display:grid;grid-template-columns:1.5fr .7fr 1fr 1.3fr;gap:28px;padding-bottom:28px}.foot .brand{color:white;font-size:30px}.foot p,.foot a{color:#d0def1;font-size:13px;line-height:1.8}.foot h3{font-size:16px;margin:5px 0 12px}.links{display:grid;gap:2px}.social{display:flex;gap:13px;font-size:23px}.newsletter{display:flex;background:white;border-radius:10px;padding:4px}.newsletter input{border:0;outline:0;min-width:0;flex:1;padding:10px}.newsletter button{border-radius:8px;padding:10px 15px}.copyright{border-top:1px solid #ffffff30;text-align:center;padding:15px 0;font-size:13px;color:#d9e6f5}.copyright b{color:#ff4545}
 @media(max-width:1050px){.nav a{padding:10px;font-size:13px}.cats{grid-template-columns:repeat(4,1fr)}.why-row{grid-template-columns:repeat(2,1fr)}.why-cta{grid-column:1/-1}.foot{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.top{font-size:10px;padding:0 3%;height:32px}.top a{margin-left:8px}header{height:68px;padding:0 3%}.brand{font-size:25px;gap:7px}.brand .gear{font-size:35px}.brand small{font-size:9px}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:12px 4%;box-shadow:0 8px 20px #001a4020;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a,.nav button{text-align:left}.menu{display:block}.hero-inner{grid-template-columns:1fr;min-height:unset}.hero-copy{padding:37px 0 22px}.hero h1{font-size:43px}.hero p{font-size:16px}.hero:after{display:none}.hero-person{min-height:180px}.worker{height:185px;font-size:125px}.slogan{top:8px;right:4%;font-size:15px}.search{flex-wrap:wrap}.search input{flex-basis:100%;padding:13px}.search button{width:100%}.checks{font-size:11px;gap:9px}.section{padding:25px 0}.section-title{font-size:23px;gap:10px}.section-title:before,.section-title:after{width:35px}.cats{grid-template-columns:repeat(2,1fr);gap:9px}.cat{min-height:105px}.why-row{grid-template-columns:1fr 1fr;gap:17px}.why-icon{height:45px;width:45px;font-size:21px}.why-item strong{font-size:14px}.why-item small{font-size:11px}.why-cta .btn{font-size:15px}.cards{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr;gap:18px}.foot>div:first-child,.foot>div:last-child{grid-column:1/-1}.foot .brand{font-size:26px}.copyright{font-size:11px;line-height:1.7}}
+
+/* FundiLink visual refinement — responsive polish */
+:root{--shadow:0 14px 36px rgba(6,29,72,.09)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.top{padding-inline:max(3%,calc((100% - 1320px)/2));letter-spacing:.01em}
+header{padding-inline:max(3%,calc((100% - 1320px)/2));border-bottom:1px solid #edf2f8}
+.brand{letter-spacing:-1.8px}
+.nav a{transition:background .2s,color .2s}
+.hero{background:radial-gradient(circle at 82% 18%,#1d64a7 0,transparent 28%),linear-gradient(112deg,#061735 0%,#092c63 58%,#0a4a89 100%)}
+.hero-inner{max-width:1320px}
+.hero-copy{max-width:760px}
+.hero h1{font-weight:900;letter-spacing:-2.8px}
+.hero p{max-width:620px;color:#dceaff;font-weight:500}
+.search{border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 42px #00102f55}
+.search:focus-within{outline:3px solid #ffd51c66}
+.search input::placeholder{color:#71809a}
+.worker{font-size:clamp(120px,15vw,190px);width:100%;max-width:430px;height:350px;border-radius:48% 48% 18% 18%;background:radial-gradient(ellipse at 50% 72%,#ffffff2c,transparent 62%),linear-gradient(145deg,#ffffff0c,#ffffff00);border:1px solid #ffffff20}
+.slogan{box-shadow:0 12px 30px #00102f45;border:1px solid #ffffff28}
+.section{padding-top:48px;padding-bottom:48px}
+.section-title{letter-spacing:-.8px}
+.cat{border:1px solid #e3edf7;box-shadow:0 8px 22px rgba(8,44,103,.055);transition:transform .2s,box-shadow .2s,border-color .2s}
+.cat:hover,.cat.selected{box-shadow:0 13px 28px rgba(8,44,103,.12);border-color:#0867e8}
+.cat .ico{font-size:36px}
+.why{background:linear-gradient(110deg,#edf7ff,#dceeff);border-block:1px solid #d5e8fa}
+.why-item{padding:10px 4px}
+.why-icon{box-shadow:0 8px 18px #061d4820}
+.providers{padding-top:58px;padding-bottom:58px}
+.providers h2{letter-spacing:-1px}
+.card{border-radius:18px;box-shadow:0 8px 24px rgba(6,29,72,.045);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card h3{font-size:20px;color:var(--navy)}
+.card p{color:var(--muted)}
+.card .btn{display:inline-flex;margin-top:5px}
+.trust-note{border:1px solid #e4edf7;border-left:4px solid var(--yellow);box-shadow:0 6px 18px #061d4808}
+footer{background:linear-gradient(125deg,#04152f,#082b5b)}
+.foot{max-width:1320px}
+.newsletter{box-shadow:0 8px 22px #0002}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffca28;outline-offset:3px}
+@media(max-width:700px){
+ .hero{background:radial-gradient(circle at 85% 72%,#16528a 0,transparent 34%),linear-gradient(145deg,#061735,#0a3974)}
+ .hero-copy{padding-top:34px}
+ .hero h1{font-size:clamp(38px,11vw,48px);letter-spacing:-1.8px}
+ .hero-person{min-height:170px}
+ .worker{height:190px;width:78%;font-size:125px}
+ .section{padding-top:34px;padding-bottom:34px}
+ .cat{min-height:112px}
+ .providers{padding-top:42px;padding-bottom:42px}
+ .why{padding-top:18px;padding-bottom:24px}
+ .foot{padding-top:10px}
+}
 </style>
 </head>
 <body>
@@ -24,11 +74,11 @@ footer{background:#041a40;color:white;padding:35px 3% 0}.foot{display:grid;grid-
 <main>
 <section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1>FundiLink<br>Pata Fundi, <span>Haraka na Salama</span></h1><p>Unganisha na fundi bora wa karibu nawe kwa huduma za ujenzi, matengenezo, umeme, mabomba, na nyinginezo.</p><form class="search" id="searchForm"><input id="q" placeholder="⌕　Tafuta huduma... (mfano: fundi umeme, fundi useremala)" aria-label="Tafuta huduma"><button class="btn">Tafuta</button></form><div class="checks"><span>Wasifu wa Mafundi</span><span>Bei Mnakubaliana</span><span>Wasiliana Moja kwa Moja</span></div></div><div class="hero-person"><div class="worker" aria-label="Fundi akiwa amevaa kofia ya usalama">👷🏾‍♂️</div><div class="slogan">Kazi Bora,<br><span>Maendeleo</span><br>ya Taifa</div></div></div></section>
 <section class="section wrap" id="huduma"><h2 class="section-title">Aina za Huduma</h2><div class="cats" id="cats"><button class="cat" data-cat="Ujenzi"><span class="ico">🔨</span>Ujenzi<br>& Urekebishaji</button><button class="cat" data-cat="Umeme"><span class="ico">⚡</span>Umeme<br>& Elektroniki</button><button class="cat" data-cat="Mabomba"><span class="ico">🚰</span>Mabomba<br>& Majitaka</button><button class="cat" data-cat="Uchoraji"><span class="ico">🖌️</span>Uchoraji<br>& Mapambo</button><button class="cat" data-cat="Matengenezo"><span class="ico">🛠️</span>Matengenezo<br>Ya Nyumbani</button><button class="cat" data-cat="Teknolojia"><span class="ico">💻</span>Teknolojia<br>& IT</button><button class="cat" data-cat="Samani"><span class="ico">🛋️</span>Fundi Samani<br>& Design</button><button class="cat" data-cat="Magari"><span class="ico">🚘</span>Magari<br>& Engine</button></div></section>
-<section class="why" id="kuhusu"><div class="wrap"><h2 class="section-title">Kwa Nini FundiLink?</h2><div class="why-row"><div class="why-item"><span class="why-icon">✓</span><span><strong>Usalama</strong><small>Fundi waliothibitishwa</small></span></div><div class="why-item"><span class="why-icon">ϟ</span><span><strong>Urahisi</strong><small>Tafuta kwa haraka</small></span></div><div class="why-item"><span class="why-icon">🤝</span><span><strong>Uaminifu</strong><small>Maoni ya wateja</small></span></div><div class="why-item"><span class="why-icon">☏</span><span><strong>Msaada</strong><small>24/7</small></span></div><div class="why-cta"><button class="btn" onclick="document.getElementById('wataalamu').scrollIntoView({behavior:'smooth'})">Anza Sasa　➜</button><small>Pata Fundi bora leo!</small></div></div></div></section>
+<section class="why" id="kuhusu"><div class="wrap"><h2 class="section-title">Kwa Nini FundiLink?</h2><div class="why-row"><div class="why-item"><span class="why-icon">✓</span><span><strong>Usalama</strong><small>Wasifu unaokaguliwa</small></span></div><div class="why-item"><span class="why-icon">ϟ</span><span><strong>Urahisi</strong><small>Tafuta kwa haraka</small></span></div><div class="why-item"><span class="why-icon">🤝</span><span><strong>Ushirikiano</strong><small>Wasiliana moja kwa moja</small></span></div><div class="why-item"><span class="why-icon">☏</span><span><strong>Makubaliano</strong><small>Bei kabla ya kazi</small></span></div><div class="why-cta"><button class="btn" onclick="document.getElementById('wataalamu').scrollIntoView({behavior:'smooth'})">Anza Sasa　➜</button><small>Pata Fundi bora leo!</small></div></div></div></section>
 <section class="providers wrap" id="wataalamu"><h2>Wataalamu wa FundiLink</h2><p id="status">Tafuta huduma au chagua kundi. Wasifu wa mafundi utaonekana baada ya kusajiliwa.</p><p class="trust-note"><strong>Uwazi na uaminifu:</strong> Alama ya <b>Verified Fundi</b> hutolewa baada ya ukaguzi wa msimamizi pekee. Alama hiyo inaeleza ukaguzi uliofanyika; si dhamana ya ubora wa kazi au usalama.</p><div class="cards" id="providerCards"><div class="empty" id="empty">Inapakia orodha ya mafundi...</div></div></section>
 <section class="providers wrap" id="tangaza"><h2>Wewe ni fundi au kampuni?</h2><p>Jiunge na FundiLink ili kuwafikia wateja wanaohitaji huduma zako.</p><div style="text-align:center"><button class="btn" onclick="location.href='auth.html'">＋ Jisajili kama Fundi</button></div></section>
 </main>
-<footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi bora nchini Tanzania.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Tufuat[e]</h3><div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">◉</a><a href="#" aria-label="Telegram">➤</a><a href="#" aria-label="Instagram">◎</a></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
+<footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi bora nchini Tanzania.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Ungana nasi</h3><div class="social"><span aria-label="Mitandao ya kijamii">Ungana nasi</span></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
