@@ -144,6 +144,13 @@ function makeCard(provider) {
   title.textContent = provider.name || "FundiLink Fundi";
   const detail = document.createElement("p");
   detail.textContent = [provider.service, provider.region].filter(Boolean).join(" · ");
+  const availability = document.createElement("p");
+  const availabilityLabels = {available:"🟢 Anapatikana",busy:"🟠 Ana kazi kwa sasa",later:"🔵 Atapatikana baadaye"};
+  availability.textContent = availabilityLabels[provider.availability] || "Hali ya upatikanaji haijawekwa";
+  const bio = document.createElement("p");
+  bio.textContent = provider.bio || "";
+  const business = document.createElement("p");
+  business.textContent = provider.businessName ? "🏢 " + provider.businessName : "";
   const note = document.createElement("p");
   note.textContent = "Wasiliana na fundi moja kwa moja ili kujadili kazi na makubaliano ya bei.";
   const link = document.createElement("a");
@@ -158,7 +165,7 @@ function makeCard(provider) {
     link.href = "tel:" + String(provider.phone || "").replace(/[^+\d]/g, "");
     link.textContent = "Piga simu";
   }
-  article.append(title, detail, note, link);
+  article.append(title, detail, availability); if(bio.textContent) article.append(bio); if(business.textContent) article.append(business); article.append(note, link);
   return article;
 }
 function renderProviders() {
