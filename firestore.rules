@@ -4,6 +4,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     function roleOf(uid) { return get(/databases/$(database)/documents/users/$(uid)).data.role; }
+    function roleAfter(uid) { return getAfter(/databases/$(database)/documents/users/$(uid)).data.role; }
     match /users/{userId} {
       allow create: if isOwner(userId)
         && request.resource.data.uid == userId
@@ -15,7 +16,7 @@ service cloud.firestore {
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.role == resource.data.role
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['name','phone','region','service','bio','availability','availabilityNote','businessName','businessAbout','updatedAt']);
+          .hasOnly(['name','phone','region','service','bio','availability','availabilityNote','businessName','businessAbout','portfolio','updatedAt']);
       allow delete: if isOwner(userId);
     }
     // Wasifu wa umma: hakuna email, nenosiri au taarifa binafsi za akaunti.
@@ -23,9 +24,9 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isOwner(fundiId)
         && request.resource.data.uid == fundiId
-        && roleOf(fundiId) in ['fundi','company']
+        && roleAfter(fundiId) in ['fundi','company']
         && request.resource.data.keys().hasAll(['uid','name','phone','region','service','createdAt','updatedAt'])
-        && request.resource.data.keys().hasOnly(['uid','name','phone','region','service','createdAt','updatedAt','bio','availability','availabilityNote','businessName','businessAbout','accountType']);
+        && request.resource.data.keys().hasOnly(['uid','name','phone','region','service','createdAt','updatedAt','bio','availability','availabilityNote','businessName','businessAbout','accountType','portfolio']);
       allow update: if isOwner(fundiId)
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.diff(resource.data).affectedKeys()
