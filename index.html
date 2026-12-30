@@ -25,12 +25,128 @@ footer{background:#041a40;color:white;padding:35px 3% 0}.foot{display:grid;grid-
 <section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1>FundiLink<br>Pata Fundi, <span>Haraka na Salama</span></h1><p>Unganisha na fundi bora wa karibu nawe kwa huduma za ujenzi, matengenezo, umeme, mabomba, na nyinginezo.</p><form class="search" id="searchForm"><input id="q" placeholder="⌕　Tafuta huduma... (mfano: fundi umeme, fundi useremala)" aria-label="Tafuta huduma"><button class="btn">Tafuta</button></form><div class="checks"><span>Wasifu wa Mafundi</span><span>Bei Mnakubaliana</span><span>Wasiliana Moja kwa Moja</span></div></div><div class="hero-person"><div class="worker" aria-label="Fundi akiwa amevaa kofia ya usalama">👷🏾‍♂️</div><div class="slogan">Kazi Bora,<br><span>Maendeleo</span><br>ya Taifa</div></div></div></section>
 <section class="section wrap" id="huduma"><h2 class="section-title">Aina za Huduma</h2><div class="cats" id="cats"><button class="cat" data-cat="Ujenzi"><span class="ico">🔨</span>Ujenzi<br>& Urekebishaji</button><button class="cat" data-cat="Umeme"><span class="ico">⚡</span>Umeme<br>& Elektroniki</button><button class="cat" data-cat="Mabomba"><span class="ico">🚰</span>Mabomba<br>& Majitaka</button><button class="cat" data-cat="Uchoraji"><span class="ico">🖌️</span>Uchoraji<br>& Mapambo</button><button class="cat" data-cat="Matengenezo"><span class="ico">🛠️</span>Matengenezo<br>Ya Nyumbani</button><button class="cat" data-cat="Teknolojia"><span class="ico">💻</span>Teknolojia<br>& IT</button><button class="cat" data-cat="Samani"><span class="ico">🛋️</span>Fundi Samani<br>& Design</button><button class="cat" data-cat="Magari"><span class="ico">🚘</span>Magari<br>& Engine</button></div></section>
 <section class="why" id="kuhusu"><div class="wrap"><h2 class="section-title">Kwa Nini FundiLink?</h2><div class="why-row"><div class="why-item"><span class="why-icon">✓</span><span><strong>Usalama</strong><small>Fundi waliothibitishwa</small></span></div><div class="why-item"><span class="why-icon">ϟ</span><span><strong>Urahisi</strong><small>Tafuta kwa haraka</small></span></div><div class="why-item"><span class="why-icon">🤝</span><span><strong>Uaminifu</strong><small>Maoni ya wateja</small></span></div><div class="why-item"><span class="why-icon">☏</span><span><strong>Msaada</strong><small>24/7</small></span></div><div class="why-cta"><button class="btn" onclick="document.getElementById('wataalamu').scrollIntoView({behavior:'smooth'})">Anza Sasa　➜</button><small>Pata Fundi bora leo!</small></div></div></div></section>
-<section class="providers wrap" id="wataalamu"><h2>Wataalamu wa FundiLink</h2><p id="status">Tafuta huduma au chagua kundi. Wasifu wa mafundi utaonekana baada ya kusajiliwa.</p><p class="trust-note"><strong>Uwazi na uaminifu:</strong> Alama ya <b>Verified Fundi</b> hutolewa baada ya ukaguzi wa msimamizi pekee. Alama hiyo inaeleza ukaguzi uliofanyika; si dhamana ya ubora wa kazi au usalama.</p><div class="cards"><div class="empty" id="empty">Bado hakuna mafundi waliosajiliwa. Wewe ni fundi? Tangaza huduma yako na uwe miongoni mwa wa kwanza.</div></div></section>
+<section class="providers wrap" id="wataalamu"><h2>Wataalamu wa FundiLink</h2><p id="status">Tafuta huduma au chagua kundi. Wasifu wa mafundi utaonekana baada ya kusajiliwa.</p><p class="trust-note"><strong>Uwazi na uaminifu:</strong> Alama ya <b>Verified Fundi</b> hutolewa baada ya ukaguzi wa msimamizi pekee. Alama hiyo inaeleza ukaguzi uliofanyika; si dhamana ya ubora wa kazi au usalama.</p><div class="cards" id="providerCards"><div class="empty" id="empty">Inapakia orodha ya mafundi...</div></div></section>
 <section class="providers wrap" id="tangaza"><h2>Wewe ni fundi au kampuni?</h2><p>Jiunge na FundiLink ili kuwafikia wateja wanaohitaji huduma zako.</p><div style="text-align:center"><button class="btn" onclick="location.href='auth.html'">＋ Jisajili kama Fundi</button></div></section>
 </main>
 <footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi bora nchini Tanzania.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Tufuat[e]</h3><div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">◉</a><a href="#" aria-label="Telegram">➤</a><a href="#" aria-label="Instagram">◎</a></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
-<script>
-const cats=[...document.querySelectorAll('.cat')];cats.forEach(c=>c.addEventListener('click',()=>{cats.forEach(x=>x.classList.remove('selected'));c.classList.add('selected');document.getElementById('status').textContent='Umechagua huduma ya '+c.dataset.cat+'. Wasifu wa mafundi utaonekana watakapoanza kujisajili.';document.getElementById('empty').textContent='Bado hakuna mafundi waliosajiliwa kwenye huduma ya '+c.dataset.cat+'.'}));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value.trim();document.getElementById('status').textContent=q?'Matokeo ya utafutaji: '+q+'. Mafundi wataonekana baada ya kusajiliwa.':'Tafadhali andika huduma unayotafuta.';document.getElementById('wataalamu').scrollIntoView({behavior:'smooth'});});
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+// Tumia config ileile ya Firebase iliyowekwa kwenye auth.html.
+const firebaseConfig = {
+  apiKey: "WEKA_API_KEY_HAPA",
+  authDomain: "WEKA_PROJECT_ID_HAPA.firebaseapp.com",
+  projectId: "WEKA_PROJECT_ID_HAPA",
+  storageBucket: "WEKA_PROJECT_ID_HAPA.firebasestorage.app",
+  messagingSenderId: "WEKA_SENDER_ID_HAPA",
+  appId: "WEKA_APP_ID_HAPA"
+};
+const $ = (id) => document.getElementById(id);
+const cards = $("providerCards");
+const status = $("status");
+const searchInput = $("q");
+let providers = [];
+let selectedCategory = "";
+
+function normalizePhone(phone) {
+  let digits = String(phone || "").replace(/\\D/g, "");
+  if (digits.startsWith("0")) digits = "255" + digits.slice(1);
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  return digits;
+}
+function makeCard(provider) {
+  const article = document.createElement("article");
+  article.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = provider.name || "FundiLink Fundi";
+  const detail = document.createElement("p");
+  detail.textContent = [provider.service, provider.region].filter(Boolean).join(" · ");
+  const note = document.createElement("p");
+  note.textContent = "Wasiliana na fundi moja kwa moja ili kujadili kazi na makubaliano ya bei.";
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.textContent = "Wasiliana WhatsApp";
+  const phone = normalizePhone(provider.phone);
+  if (/^255[67]\\d{8}$/.test(phone)) {
+    link.href = "https://wa.me/" + phone;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else {
+    link.href = "tel:" + String(provider.phone || "").replace(/[^+\\d]/g, "");
+    link.textContent = "Piga simu";
+  }
+  article.append(title, detail, note, link);
+  return article;
+}
+function renderProviders() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const filtered = providers.filter(p => {
+    const haystack = [p.name, p.service, p.region].join(" ").toLocaleLowerCase();
+    const matchesQuery = !query || haystack.includes(query);
+    const matchesCategory = !selectedCategory ||
+      String(p.service || "").toLocaleLowerCase().includes(selectedCategory.toLocaleLowerCase());
+    return matchesQuery && matchesCategory;
+  });
+  cards.replaceChildren();
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = providers.length
+      ? "Hakuna fundi anayelingana na utafutaji huu. Jaribu huduma au mkoa mwingine."
+      : "Bado hakuna mafundi waliosajiliwa. Fundi anaweza kujisajili kupitia kitufe cha Tangaza Huduma.";
+    cards.append(empty);
+    status.textContent = providers.length
+      ? "Hakuna matokeo yaliyopatikana."
+      : "Orodha ya mafundi itaonekana hapa baada ya kujisajili.";
+    return;
+  }
+  filtered.forEach(p => cards.append(makeCard(p)));
+  status.textContent = filtered.length + " fundi wamepatikana.";
+}
+document.querySelectorAll(".cat").forEach(button => button.addEventListener("click", () => {
+  const value = button.dataset.cat || "";
+  selectedCategory = selectedCategory === value ? "" : value;
+  document.querySelectorAll(".cat").forEach(c => c.classList.toggle("selected", c.dataset.cat === selectedCategory));
+  renderProviders();
+  $("wataalamu").scrollIntoView({behavior:"smooth"});
+}));
+$("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  selectedCategory = "";
+  document.querySelectorAll(".cat").forEach(c => c.classList.remove("selected"));
+  renderProviders();
+  $("wataalamu").scrollIntoView({behavior:"smooth"});
+});
+searchInput.addEventListener("input", renderProviders);
+
+try {
+  if (firebaseConfig.apiKey === "WEKA_API_KEY_HAPA" || firebaseConfig.projectId === "WEKA_PROJECT_ID_HAPA") {
+    cards.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Firebase bado haijaunganishwa. Weka Web App config kwenye index.html na auth.html ili kuonyesha mafundi.";
+    cards.append(empty);
+    status.textContent = "Inasubiri muunganisho wa Firebase.";
+  } else {
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    onSnapshot(collection(db, "fundiProfiles"), snapshot => {
+      providers = snapshot.docs.map(doc => ({id:doc.id, ...doc.data()}));
+      renderProviders();
+    }, error => {
+      console.error("FundiLink Firestore:", error);
+      status.textContent = "Imeshindikana kupakia mafundi. Hakiki Firestore Rules na muunganisho wa Firebase.";
+      cards.replaceChildren();
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Orodha ya mafundi haijapatikana kwa sasa. Tafadhali jaribu tena baadaye.";
+      cards.append(empty);
+    });
+  }
+} catch (error) {
+  console.error("FundiLink initialization:", error);
+  status.textContent = "Kuna tatizo la kuanzisha Firebase. Hakiki Web App config.";
+}
 </script>
 </body></html>
