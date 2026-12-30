@@ -66,19 +66,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffca
  .why{padding-top:18px;padding-bottom:24px}
  .foot{padding-top:10px}
 }
+
+/* FundiLink trust-first work agreement guide */
+.work-guide{padding:54px 0;background:#f7faff;border-block:1px solid #e5eef8}
+.work-guide-head{max-width:760px;margin:0 auto 26px;text-align:center}
+.work-guide-head .eyebrow{display:inline-block;color:#0867e8;background:#e5f1ff;border:1px solid #cfe4ff;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.work-guide-head h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;color:#061d48;margin:13px 0 9px}
+.work-guide-head p{color:#63738e;line-height:1.65;margin:0}
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.guide-step{position:relative;background:#fff;border:1px solid #e0eaf5;border-radius:17px;padding:22px 18px;box-shadow:0 8px 24px #061d4808}
+.guide-step .number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#061d48;color:#ffd51c;font-size:16px;font-weight:900;margin-bottom:15px}
+.guide-step h3{font-size:17px;color:#061d48;margin:0 0 8px}
+.guide-step p{font-size:13px;line-height:1.65;color:#63738e;margin:0}
+.guide-reminder{margin:18px auto 0;max-width:900px;background:#fff8df;border:1px solid #f4df9b;border-radius:13px;padding:14px 17px;color:#624b08;font-size:13px;line-height:1.6}
+@media(max-width:760px){.work-guide{padding:38px 0}.guide-grid{grid-template-columns:1fr 1fr;gap:10px}.guide-step{padding:17px 14px}.guide-step h3{font-size:15px}.guide-step p{font-size:12px}}
+@media(max-width:420px){.guide-grid{grid-template-columns:1fr}.guide-step{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:start}.guide-step .number{grid-row:span 2;margin:0}.guide-step h3{margin:1px 0 5px}}
 </style>
 </head>
 <body>
 <div class="top"><div><span class="flag">🇹🇿</span> Tanzania　|　Karibu kwenye FundiLink!</div><div><a href="auth.html">♟ Ingia</a><a href="auth.html">♟ Jisajili</a></div></div>
-<header><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><button class="menu" onclick="document.querySelector('.nav').classList.toggle('open')" aria-label="Fungua menyu">☰</button><nav class="nav"><a class="active" href="#">⌂　Nyumbani</a><a href="#huduma">▦　Huduma⌄</a><a href="#kuhusu">ⓘ　Kuhusu</a><a href="#mawasiliano">✉　Mawasiliano</a><button class="btn" onclick="location.href='auth.html'">＋ Tangaza Huduma</button></nav></header>
+<header><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><button class="menu" onclick="document.querySelector('.nav').classList.toggle('open')" aria-label="Fungua menyu">☰</button><nav class="nav"><a class="active" href="#">⌂　Nyumbani</a><a href="#huduma">▦　Huduma⌄</a><a href="#kuhusu">ⓘ　Kuhusu</a><a href="#mwongozo">✓　Mwongozo</a><a href="#mawasiliano">✉　Mawasiliano</a><button class="btn" onclick="location.href='auth.html'">＋ Tangaza Huduma</button></nav></header>
 <main>
-<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1>FundiLink<br>Pata Fundi, <span>Haraka na Salama</span></h1><p>Unganisha na fundi bora wa karibu nawe kwa huduma za ujenzi, matengenezo, umeme, mabomba, na nyinginezo.</p><form class="search" id="searchForm"><input id="q" placeholder="⌕　Tafuta huduma... (mfano: fundi umeme, fundi useremala)" aria-label="Tafuta huduma"><button class="btn">Tafuta</button></form><div class="checks"><span>Wasifu wa Mafundi</span><span>Bei Mnakubaliana</span><span>Wasiliana Moja kwa Moja</span></div></div><div class="hero-person"><div class="worker" aria-label="Fundi akiwa amevaa kofia ya usalama">👷🏾‍♂️</div><div class="slogan">Kazi Bora,<br><span>Maendeleo</span><br>ya Taifa</div></div></div></section>
+<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1>FundiLink<br>Pata Fundi, <span>Haraka na Salama</span></h1><p>Pata mtaalamu wa huduma unayohitaji. Linganisha taarifa, wasiliana moja kwa moja na kubaliana kuhusu kazi kabla haijaanza.</p><form class="search" id="searchForm"><input id="q" placeholder="⌕　Tafuta huduma... (mfano: fundi umeme, fundi useremala)" aria-label="Tafuta huduma"><button class="btn">Tafuta</button></form><div class="checks"><span>Tafuta kwa huduma</span><span>Makubaliano wazi</span><span>Wasiliana moja kwa moja</span></div></div><div class="hero-person"><div class="worker" aria-label="Fundi akiwa amevaa kofia ya usalama">👷🏾‍♂️</div><div class="slogan">Kazi Bora,<br><span>Maendeleo</span><br>ya Taifa</div></div></div></section>
 <section class="section wrap" id="huduma"><h2 class="section-title">Aina za Huduma</h2><div class="cats" id="cats"><button class="cat" data-cat="Ujenzi"><span class="ico">🔨</span>Ujenzi<br>& Urekebishaji</button><button class="cat" data-cat="Umeme"><span class="ico">⚡</span>Umeme<br>& Elektroniki</button><button class="cat" data-cat="Mabomba"><span class="ico">🚰</span>Mabomba<br>& Majitaka</button><button class="cat" data-cat="Uchoraji"><span class="ico">🖌️</span>Uchoraji<br>& Mapambo</button><button class="cat" data-cat="Matengenezo"><span class="ico">🛠️</span>Matengenezo<br>Ya Nyumbani</button><button class="cat" data-cat="Teknolojia"><span class="ico">💻</span>Teknolojia<br>& IT</button><button class="cat" data-cat="Samani"><span class="ico">🛋️</span>Fundi Samani<br>& Design</button><button class="cat" data-cat="Magari"><span class="ico">🚘</span>Magari<br>& Engine</button></div></section>
 <section class="why" id="kuhusu"><div class="wrap"><h2 class="section-title">Kwa Nini FundiLink?</h2><div class="why-row"><div class="why-item"><span class="why-icon">✓</span><span><strong>Usalama</strong><small>Wasifu unaokaguliwa</small></span></div><div class="why-item"><span class="why-icon">ϟ</span><span><strong>Urahisi</strong><small>Tafuta kwa haraka</small></span></div><div class="why-item"><span class="why-icon">🤝</span><span><strong>Ushirikiano</strong><small>Wasiliana moja kwa moja</small></span></div><div class="why-item"><span class="why-icon">☏</span><span><strong>Makubaliano</strong><small>Bei kabla ya kazi</small></span></div><div class="why-cta"><button class="btn" onclick="document.getElementById('wataalamu').scrollIntoView({behavior:'smooth'})">Anza Sasa　➜</button><small>Pata Fundi bora leo!</small></div></div></div></section>
+
+<section class="work-guide" id="mwongozo">
+  <div class="wrap">
+    <div class="work-guide-head">
+      <span class="eyebrow">FundiLink · Makubaliano Wazi</span>
+      <h2>Kazi nzuri huanza na makubaliano mazuri.</h2>
+      <p>Tunawahimiza wateja na mafundi kuweka mambo muhimu wazi kabla ya kazi kuanza. Hii inasaidia kupunguza kutokuelewana.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-step"><span class="number">01</span><h3>Eleza kazi</h3><p>Jadili kazi inayohitajika, eneo, vipimo na matokeo mnayotarajia.</p></article>
+      <article class="guide-step"><span class="number">02</span><h3>Kubaliana gharama</h3><p>Andikeni bei, gharama za vifaa na kama kuna malipo ya awali.</p></article>
+      <article class="guide-step"><span class="number">03</span><h3>Weka muda</h3><p>Kubaliana tarehe ya kuanza, muda wa kukamilisha na taarifa za mabadiliko.</p></article>
+      <article class="guide-step"><span class="number">04</span><h3>Thibitisha kwa maandishi</h3><p>Tumieni ujumbe au maandishi kuhifadhi makubaliano kabla ya kuanza.</p></article>
+    </div>
+    <p class="guide-reminder"><strong>Kumbuka:</strong> FundiLink inaunganisha wateja na watoa huduma. Mteja na fundi wanapaswa kukagua taarifa, kujadiliana bei na kukubaliana masharti ya kazi moja kwa moja.</p>
+  </div>
+</section>
 <section class="providers wrap" id="wataalamu"><h2>Wataalamu wa FundiLink</h2><p id="status">Tafuta huduma au chagua kundi. Wasifu wa mafundi utaonekana baada ya kusajiliwa.</p><p class="trust-note"><strong>Uwazi na uaminifu:</strong> Alama ya <b>Verified Fundi</b> hutolewa baada ya ukaguzi wa msimamizi pekee. Alama hiyo inaeleza ukaguzi uliofanyika; si dhamana ya ubora wa kazi au usalama.</p><div class="cards" id="providerCards"><div class="empty" id="empty">Inapakia orodha ya mafundi...</div></div></section>
 <section class="providers wrap" id="tangaza"><h2>Wewe ni fundi au kampuni?</h2><p>Jiunge na FundiLink ili kuwafikia wateja wanaohitaji huduma zako.</p><div style="text-align:center"><button class="btn" onclick="location.href='auth.html'">＋ Jisajili kama Fundi</button></div></section>
 </main>
-<footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi bora nchini Tanzania.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Ungana nasi</h3><div class="social"><span aria-label="Mitandao ya kijamii">Ungana nasi</span></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
+<footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi nchini Tanzania kwa mawasiliano ya moja kwa moja na makubaliano yaliyo wazi.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Ungana nasi</h3><div class="social"><span aria-label="Mitandao ya kijamii">Ungana nasi</span></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
