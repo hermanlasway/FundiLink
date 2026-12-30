@@ -50,7 +50,7 @@ let providers = [];
 let selectedCategory = "";
 
 function normalizePhone(phone) {
-  let digits = String(phone || "").replace(/\\D/g, "");
+  let digits = String(phone || "").replace(/\D/g, "");
   if (digits.startsWith("0")) digits = "255" + digits.slice(1);
   if (digits.startsWith("00")) digits = digits.slice(2);
   return digits;
@@ -68,12 +68,12 @@ function makeCard(provider) {
   link.className = "btn";
   link.textContent = "Wasiliana WhatsApp";
   const phone = normalizePhone(provider.phone);
-  if (/^255[67]\\d{8}$/.test(phone)) {
+  if (/^255[67]\d{8}$/.test(phone)) {
     link.href = "https://wa.me/" + phone;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   } else {
-    link.href = "tel:" + String(provider.phone || "").replace(/[^+\\d]/g, "");
+    link.href = "tel:" + String(provider.phone || "").replace(/[^+\d]/g, "");
     link.textContent = "Piga simu";
   }
   article.append(title, detail, note, link);
