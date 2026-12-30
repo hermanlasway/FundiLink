@@ -1,42 +1,66 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function roleOf(uid) { return get(/databases/$(database)/documents/users/$(uid)).data.role; }
     match /users/{userId} {
-      allow create: if request.auth != null
-        && request.auth.uid == userId
+      allow create: if isOwner(userId)
         && request.resource.data.uid == userId
-        && request.resource.data.role in ['customer', 'fundi']
-        && request.resource.data.keys().hasAll(['uid', 'name', 'phone', 'region', 'role', 'createdAt', 'updatedAt'])
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'region', 'role', 'service', 'createdAt', 'updatedAt'])
-        && (request.resource.data.role != 'fundi' || request.resource.data.service is string);
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null
-        && request.auth.uid == userId
+        && request.resource.data.role in ['customer', 'fundi', 'company']
+        && request.resource.data.keys().hasAll(['uid','name','phone','region','role','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid','name','phone','region','role','service','createdAt','updatedAt']);
+      allow read: if isOwner(userId);
+      allow update: if isOwner(userId)
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.role == resource.data.role
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['name', 'phone', 'region', 'service', 'updatedAt']);
-      allow delete: if request.auth != null && request.auth.uid == userId;
+          .hasOnly(['name','phone','region','service','bio','availability','availabilityNote','businessName','businessAbout','updatedAt']);
+      allow delete: if isOwner(userId);
     }
-
-    // Wasifu wa mafundi unaoonekana kwa wateja; hakuna email wala taarifa za siri.
+    // Wasifu wa umma: hakuna email, nenosiri au taarifa binafsi za akaunti.
     match /fundiProfiles/{fundiId} {
       allow read: if true;
-      allow create: if request.auth != null
-        && request.auth.uid == fundiId
+      allow create: if isOwner(fundiId)
         && request.resource.data.uid == fundiId
-        && request.resource.data.keys().hasAll(['uid', 'name', 'phone', 'region', 'service', 'createdAt', 'updatedAt'])
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'region', 'service', 'createdAt', 'updatedAt'])
-        && request.resource.data.name is string
-        && request.resource.data.phone is string
-        && request.resource.data.region is string
-        && request.resource.data.service is string;
-      allow update: if request.auth != null
-        && request.auth.uid == fundiId
+        && roleOf(fundiId) in ['fundi','company']
+        && request.resource.data.keys().hasAll(['uid','name','phone','region','service','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid','name','phone','region','service','createdAt','updatedAt','bio','availability','availabilityNote','businessName','businessAbout','accountType']);
+      allow update: if isOwner(fundiId)
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['name', 'phone', 'region', 'service', 'updatedAt']);
-      allow delete: if request.auth != null && request.auth.uid == fundiId;
+          .hasOnly(['name','phone','region','service','bio','availability','availabilityNote','businessName','businessAbout','updatedAt']);
+      allow delete: if isOwner(fundiId);
+      match /portfolio/{photoId} {
+        allow read: if true;
+        allow create: if isOwner(fundiId)
+          && request.resource.data.keys().hasOnly(['url','caption','createdAt'])
+          && request.resource.data.url is string
+          && request.resource.data.url.matches('https://.*');
+        allow update, delete: if false;
+      }
+    }
+    // Maombi yanaonekana kwa watumiaji walioingia; mawasiliano binafsi hayahifadhiwi hapa.
+    match /jobRequests/{requestId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && roleOf(request.auth.uid) == 'customer'
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasOnly(['title','region','description','createdBy','createdByName','createdAt','status']);
+      allow update, delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+    }
+    // Maoni mapya yanahitaji ukaguzi wa msimamizi kabla ya kuonekana hadharani.
+    match /reviews/{reviewId} {
+      allow read: if signedIn() && (resource.data.status == 'approved' || resource.data.reviewerUid == request.auth.uid);
+      allow create: if signedIn()
+        && roleOf(request.auth.uid) == 'customer'
+        && request.resource.data.reviewerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.keys().hasOnly(['fundiId','reviewerUid','rating','comment','createdAt','status']);
+      allow update, delete: if false;
     }
   }
 }
