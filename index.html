@@ -226,7 +226,7 @@ $("searchForm").addEventListener("submit", event => {
 searchInput.addEventListener("input", renderProviders);
 
 try {
-  if (firebaseConfig.apiKey === "WEKA_API_KEY_HAPA" || firebaseConfig.projectId === "WEKA_PROJECT_ID_HAPA") {
+  if (firebaseConfig.projectId === "WEKA_PROJECT_ID_HAPA") {
     cards.replaceChildren();
     const empty = document.createElement("div");
     empty.className = "empty";
