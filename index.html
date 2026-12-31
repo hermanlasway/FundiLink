@@ -112,17 +112,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffca
 </main>
 <footer id="mawasiliano"><div class="wrap foot"><div><a class="brand" href="#"><span class="gear">⚙</span><span>Fundi<b>Link</b><small>Pata Fundi, Haraka na Salama</small></span></a><p>Jukwaa la kuwaunganisha wateja na mafundi nchini Tanzania kwa mawasiliano ya moja kwa moja na makubaliano yaliyo wazi.</p></div><div><h3>Viungo Muhimu</h3><div class="links"><a href="#">Nyumbani</a><a href="#kuhusu">Kuhusu</a><a href="#huduma">Huduma</a><a href="#mawasiliano">Mawasiliano</a></div></div><div><h3>Ungana nasi</h3><div class="social"><span aria-label="Mitandao ya kijamii">Ungana nasi</span></div><p>Ungana nasi kwenye mitandao ya kijamii.</p></div><div><h3>Jiunge na Jarida Letu</h3><form class="newsletter" onsubmit="event.preventDefault();alert('Asante! Mfumo wa jarida utaunganishwa baadaye.')"><input type="email" required placeholder="Ingiza email yako..." aria-label="Barua pepe"><button class="btn">Jisajili</button></form></div></div><div class="copyright">© 2026 FundiLink. Haki zote zimehifadhiwa.　|　Imetengenezwa na <b>KaiserTech Solution ❤️</b>　|　🇹🇿 Tanzania</div></footer>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Tumia config ileile ya Firebase iliyowekwa kwenye auth.html.
 const firebaseConfig = {
-  apiKey: "WEKA_API_KEY_HAPA",
-  authDomain: "WEKA_PROJECT_ID_HAPA.firebaseapp.com",
-  projectId: "WEKA_PROJECT_ID_HAPA",
-  storageBucket: "WEKA_PROJECT_ID_HAPA.firebasestorage.app",
-  messagingSenderId: "WEKA_SENDER_ID_HAPA",
-  appId: "WEKA_APP_ID_HAPA"
+  apiKey: "AIzaSyCbZm1HS0Oye6NHq5gqgSst4mjBRaAdmDM",
+  authDomain: "fundilink-5a2ed.firebaseapp.com",
+  projectId: "fundilink-5a2ed",
+  storageBucket: "fundilink-5a2ed.firebasestorage.app",
+  messagingSenderId: "33239944226",
+  appId: "1:33239944226:web:366583b79afac7e2688e7b",
+  measurementId: "G-HSF67BZV07"
 };
 const $ = (id) => document.getElementById(id);
 const cards = $("providerCards");
