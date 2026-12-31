@@ -77,7 +77,7 @@ $("forgot").addEventListener("click",async(e)=>{e.preventDefault();const email=$
 function friendlyError(err){const codes={"auth/invalid-email":"Barua pepe si sahihi.","auth/user-not-found":"Akaunti hii haijapatikana.","auth/wrong-password":"Nenosiri si sahihi.","auth/invalid-credential":"Barua pepe au nenosiri si sahihi.","auth/email-already-in-use":"Barua pepe hii tayari imesajiliwa.","auth/weak-password":"Tumia nenosiri lenye angalau herufi 6.","auth/network-request-failed":"Tatizo la intaneti. Jaribu tena."};return codes[err.code]||"Imeshindikana: "+(err.message||"Jaribu tena.");}
 form.addEventListener("submit",async(e)=>{
  e.preventDefault();$("message").className="message";
- if(firebaseConfig.apiKey==="WEKA_API_KEY_HAPA")return showMessage("Firebase bado haijaunganishwa. Fuata maelekezo kwenye FIREBASE_SETUP.md kisha weka Web App config.");
+ if(firebaseConfig.projectId==="WEKA_PROJECT_ID_HAPA")return showMessage("Firebase bado haijaunganishwa. Fuata maelekezo kwenye FIREBASE_SETUP.md kisha weka Web App config.");
  const btn=$("submit");btn.disabled=true;
  try{
   const app=getFirebaseApp();const auth=getAuth(app);const db=getFirestore(app);const email=$("email").value.trim();const password=$("password").value;
