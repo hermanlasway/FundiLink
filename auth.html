@@ -35,18 +35,19 @@ label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px}input,selec
 </form><p class="hint">Taarifa zako zitatumika kuendesha akaunti yako ya FundiLink. Usitumie nenosiri unalotumia kwenye akaunti nyingine.</p>
 </section></main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // HATUA INAYOHITAJIKA: badilisha thamani hizi kwa Firebase Web App config yako.
 const firebaseConfig = {
-  apiKey: "WEKA_API_KEY_HAPA",
-  authDomain: "WEKA_PROJECT_ID_HAPA.firebaseapp.com",
-  projectId: "WEKA_PROJECT_ID_HAPA",
-  storageBucket: "WEKA_PROJECT_ID_HAPA.firebasestorage.app",
-  messagingSenderId: "WEKA_SENDER_ID_HAPA",
-  appId: "WEKA_APP_ID_HAPA"
+  apiKey: "AIzaSyCbZm1HS0Oye6NHq5gqgSst4mjBRaAdmDM",
+  authDomain: "fundilink-5a2ed.firebaseapp.com",
+  projectId: "fundilink-5a2ed",
+  storageBucket: "fundilink-5a2ed.firebasestorage.app",
+  messagingSenderId: "33239944226",
+  appId: "1:33239944226:web:366583b79afac7e2688e7b",
+  measurementId: "G-HSF67BZV07"
 };
 
 let firebaseApp;
