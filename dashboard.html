@@ -16,10 +16,10 @@
 <section class="panel section" id="business"><h2>FundiLink Business</h2><p class="sub">Akaunti ya kampuni inaweza kuonyesha jina la biashara, huduma na maelezo ya miradi. Wasifu wa kampuni hutumia sehemu ya wasifu hapo juu.</p><form id="businessForm"><label for="bizName">Jina la kampuni / biashara</label><input id="bizName" maxlength="100" placeholder="Jina la biashara"><label for="bizAbout" style="margin-top:12px">Maelezo ya kampuni na miradi</label><textarea id="bizAbout" maxlength="600" placeholder="Eleza huduma, aina ya miradi na maeneo mnayohudumia."></textarea><div class="actions"><button class="btn">Hifadhi taarifa za biashara</button></div></form></section>
 </div></div></main>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc,collection,addDoc,onSnapshot,query,where,orderBy,serverTimestamp,limit}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"WEKA_API_KEY_HAPA",authDomain:"WEKA_PROJECT_ID_HAPA.firebaseapp.com",projectId:"WEKA_PROJECT_ID_HAPA",storageBucket:"WEKA_PROJECT_ID_HAPA.firebasestorage.app",messagingSenderId:"WEKA_SENDER_ID_HAPA",appId:"WEKA_APP_ID_HAPA"};
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,collection,addDoc,onSnapshot,query,where,orderBy,serverTimestamp,limit}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={  apiKey: "AIzaSyCbZm1HS0Oye6NHq5gqgSst4mjBRaAdmDM",  authDomain: "fundilink-5a2ed.firebaseapp.com",  projectId: "fundilink-5a2ed",  storageBucket: "fundilink-5a2ed.firebasestorage.app",  messagingSenderId: "33239944226",  appId: "1:33239944226:web:366583b79afac7e2688e7b",  measurementId: "G-HSF67BZV07"};
 const $=id=>document.getElementById(id);let user,profile,db;
 function notify(message,type="success"){const el=$("notice");el.textContent=message;el.className="note "+type;el.classList.remove("hidden");}
 function showTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));}
