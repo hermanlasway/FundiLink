@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061d48">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/fundilink.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/fundilink.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Ingia au Jisajili — FundiLink</title>
 <style>
 :root{--navy:#061d48;--blue:#0867e8;--yellow:#ffd51c;--ink:#10264d;--muted:#687891;--line:#dce7f3}
@@ -103,4 +108,4 @@ form.addEventListener("submit",async(e)=>{
  }catch(err){showMessage(friendlyError(err));}finally{btn.disabled=false;}
 });
 setMode("login");
-</script></body></html>
+</script><script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("FundiLink offline support:",err)));</script></body></html>
